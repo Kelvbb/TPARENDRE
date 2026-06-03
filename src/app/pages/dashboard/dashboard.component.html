@@ -1,60 +1,115 @@
-<section class="page">
-  <header class="page-header">
-    <h1>Tableau de bord</h1>
-    <p>Vue d'ensemble de l'univers Rick &amp; Morty</p>
+<section class="dashboard">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="dashboard-meta">Métriques API & favoris locaux</p>
   </header>
 
   @if (loading()) {
     <app-loader />
-  } @else if (error(); as err) {
-    <app-error-message [message]="err" (retry)="loadStats()" />
   } @else {
-    <div class="stats-grid">
-      <article class="stat-card">
-        <span class="stat-icon" aria-hidden="true">👤</span>
-        <span class="stat-value">{{ totalCharacters() }}</span>
-        <span class="stat-label">Personnages</span>
-        <a routerLink="/characters" class="stat-link">Explorer →</a>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon" aria-hidden="true">🌍</span>
-        <span class="stat-value">{{ totalLocations() }}</span>
-        <span class="stat-label">Lieux</span>
-        <a routerLink="/locations" class="stat-link">Explorer →</a>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon" aria-hidden="true">📺</span>
-        <span class="stat-value">{{ totalEpisodes() }}</span>
-        <span class="stat-label">Épisodes</span>
-        <a routerLink="/episodes" class="stat-link">Explorer →</a>
-      </article>
-      <article class="stat-card accent">
-        <span class="stat-icon" aria-hidden="true">★</span>
-        <span class="stat-value">{{ nombreFavoris() }}</span>
-        <span class="stat-label">Favoris</span>
-        <a routerLink="/favoris" class="stat-link">Voir mes favoris →</a>
-      </article>
+    <div
+      class="view-switch"
+      role="tablist"
+      aria-label="Choisir la source des métriques"
+    >
+      <span
+        class="view-switch-indicator"
+        [class.view-switch-indicator--favoris]="activeView() === 'favoris'"
+        aria-hidden="true"
+      ></span>
+      <button
+        type="button"
+        role="tab"
+        class="view-switch-btn"
+        [class.active]="activeView() === 'api'"
+        [attr.aria-selected]="activeView() === 'api'"
+        (click)="setView('api')"
+      >
+        Univers
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="view-switch-btn"
+        [class.active]="activeView() === 'favoris'"
+        [attr.aria-selected]="activeView() === 'favoris'"
+        (click)="setView('favoris')"
+      >
+        Favoris
+      </button>
     </div>
 
-    <section class="favoris-stats">
-      <h2>Répartition des favoris par statut</h2>
-      <div class="status-bars">
-        <div class="status-item alive">
-          <span class="status-dot"></span>
-          <span class="status-name">Vivants</span>
-          <strong>{{ repartition().alive }}</strong>
-        </div>
-        <div class="status-item dead">
-          <span class="status-dot"></span>
-          <span class="status-name">Morts</span>
-          <strong>{{ repartition().dead }}</strong>
-        </div>
-        <div class="status-item unknown">
-          <span class="status-dot"></span>
-          <span class="status-name">Inconnus</span>
-          <strong>{{ repartition().unknown }}</strong>
-        </div>
-      </div>
-    </section>
+    <div class="dashboard-panel">
+      @if (activeView() === 'api') {
+        <section
+          class="metric-group metric-group--api"
+          aria-labelledby="group-api"
+          role="tabpanel"
+        >
+          <header class="group-header">
+            <div class="group-title-row">
+              <span class="group-badge group-badge--api">API</span>
+              <h2 id="group-api" class="group-title">Univers</h2>
+            </div>
+            <p class="group-desc">Données distantes · rickandmortyapi.com</p>
+          </header>
+          <dl class="metric-grid">
+            @for (m of apiMetrics(); track m.label) {
+              <div class="metric">
+                <dt>{{ m.label }}</dt>
+                <dd>
+                  @if (m.link) {
+                    <a [routerLink]="m.link">{{ m.value }}</a>
+                  } @else {
+                    {{ m.value }}
+                  }
+                </dd>
+                @if (m.hint) {
+                  <span class="metric-hint">{{ m.hint }}</span>
+                }
+              </div>
+            }
+          </dl>
+        </section>
+      } @else {
+        <section
+          class="metric-group metric-group--favoris"
+          aria-labelledby="group-favoris"
+          role="tabpanel"
+        >
+          <header class="group-header">
+            <div class="group-title-row">
+              <span class="group-badge group-badge--favoris">Local</span>
+              <h2 id="group-favoris" class="group-title">Favoris</h2>
+            </div>
+            <p class="group-desc">Votre sélection · localStorage</p>
+          </header>
+          <dl class="metric-grid">
+            @for (m of favorisMetrics(); track m.label) {
+              <div class="metric">
+                <dt>{{ m.label }}</dt>
+                <dd>
+                  @if (m.link) {
+                    <a [routerLink]="m.link">{{ m.value }}</a>
+                  } @else {
+                    {{ m.value }}
+                  }
+                </dd>
+                @if (m.hint) {
+                  <span class="metric-hint">{{ m.hint }}</span>
+                }
+              </div>
+            }
+          </dl>
+        </section>
+      }
+    </div>
+
+    <nav class="dashboard-nav">
+      <a routerLink="/characters">Personnages</a>
+      <a routerLink="/locations">Lieux</a>
+      <a routerLink="/episodes">Épisodes</a>
+      <a routerLink="/favoris">Favoris</a>
+    </nav>
   }
 </section>
