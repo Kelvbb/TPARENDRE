@@ -1,59 +1,108 @@
-# RickAndMortyExplorer
+# Rick & Morty Explorer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+SPA Angular explorant l'API [Rick and Morty](https://rickandmortyapi.com) : personnages, lieux, épisodes, favoris persistants, dashboard statistiques et formulaire de contact.
 
-## Development server
-
-To start a local development server, run:
+## Lancer le projet
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ouvrir **http://localhost:4200**
 
-## Code scaffolding
+Build production : `npm run build`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Fonctionnalités réalisées
 
-```bash
-ng generate component component-name
+- [x] **5 modèles** (`Info`, `ApiResponse<T>`, `Character`, `Location`, `Episode`)
+- [x] **5 services** (`Character`, `Location`, `Episode`, `Favoris`, `Storage`)
+- [x] **10 pages** + routes + relations + lazy loading (`favoris`, `contact`) + 404
+- [x] **5 composants dumb** + **2 pipes** (`status`, `truncate`)
+- [x] Recherche RxJS (`debounceTime`, `distinctUntilChanged`, `switchMap`)
+- [x] Pagination sur les 3 listes
+- [x] Favoris persistants (`localStorage` via `StorageService`)
+- [x] Dashboard avec `computed` (totaux API + répartition favoris)
+- [x] Formulaire réactif validé (contact)
+- [x] `OnPush` sur composants dumb et pages liste/détail
+- [x] `pipe async` (pas de `subscribe()` manuel dans les templates)
+- [x] **Bonus GraphQL** : liste des personnages via Apollo
+
+## Design patterns
+
+| Pattern | Où | Pourquoi |
+|---------|-----|----------|
+| **Singleton** | `providedIn: 'root'` sur tous les services | Une seule instance partagée (ex. `FavorisService`) |
+| **Smart / Dumb** | Pages vs `CharacterCardComponent`, `PaginatorComponent`… | Pages = logique + données ; composants = affichage + `@input`/`@output` |
+| **Repository** | `CharacterService`, `LocationService`, `EpisodeService` | Encapsulent les appels HTTP/GraphQL |
+| **State local** | `FavorisService` avec `signal` + `computed` | État réactif sans librairie externe |
+| **Lazy loading** | Routes `favoris`, `contact` (+ autres pages) | Réduit le bundle initial |
+| **Facade** | `StorageService` | Abstraction de `localStorage` |
+
+## GraphQL (bonus)
+
+La liste **Personnages** utilise `CharacterService.getAllGraphql()` avec Apollo (`https://rickandmortyapi.com/graphql`).
+
+**Avantage** : en une requête, on récupère chaque personnage **avec** son lieu et la liste de ses épisodes. En REST, il faudrait `GET /character` puis, pour chaque fiche, des appels vers `/location` et `/episode` (under-fetching).
+
+## Structure
+
+```
+src/app/
+├── components/   character-card, search-bar, paginator, loader, error-message
+├── models/       info, api-response, character, location, episode
+├── pages/        dashboard, lists, details, favoris, contact, not-found
+├── pipes/        status, truncate
+├── services/     character, location, episode, favoris, storage
+└── utils/        extractIdFromUrl
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Réponses aux questions (soutenance)
 
-```bash
-ng generate --help
-```
+### 1. Smart vs dumb ?
 
-## Building
+Un composant **smart** gère la logique métier, appelle les services et pilote l'état (ex. `CharactersListComponent`). Un composant **dumb** reçoit des données via `@input()`, émet des événements via `@output()` et n'injecte pas de service métier (ex. `CharacterCardComponent` qui affiche un personnage et émet `toggleFavori`).
 
-To build the project run:
+### 2. Pourquoi `OnPush` ?
 
-```bash
-ng build
-```
+`OnPush` ne déclenche la détection de changements que si les `@input()` changent (référence), un événement DOM se produit, ou un signal/async pipe émet. Cela impose une **immutabilité** : on remplace les objets/tableaux plutôt que de les muter, ce qui rend le flux de données prévisible et performant.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 3. `pipe async` vs `subscribe()` ?
 
-## Running unit tests
+Le `async` pipe s'abonne et **se désabonne automatiquement** à la destruction du composant. Un `subscribe()` oublié provoque des **fuites mémoire** et des mises à jour sur un composant déjà détruit.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### 4. `providedIn: 'root'` ?
 
-```bash
-ng test
-```
+C'est le pattern **Singleton** d'Angular : le service est enregistré au niveau racine. Il n'existe qu'**une seule instance** de `CharacterService` dans toute l'application.
 
-## Running end-to-end tests
+### 5. `signal` vs `BehaviorSubject` ?
 
-For end-to-end (e2e) testing, run:
+Les deux portent un état réactif. Les **signals** sont intégrés au framework (change detection, `computed`, `effect`) et plus simples pour l'état local synchrone. Pour les favoris, un `signal` + `effect` pour la persistance suffit sans RxJS.
 
-```bash
-ng e2e
-```
+### 6. `switchMap` et `debounceTime` ?
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+`debounceTime(300)` attend 300 ms après la dernière frappe avant d'émettre, évitant un appel API par touche. `switchMap` **annule** la requête précédente si une nouvelle recherche arrive — contrairement à `mergeMap` qui les exécuterait toutes (risque de résultats obsolètes).
 
-## Additional Resources
+### 7. Reactive Forms vs Template-driven ?
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les formulaires réactifs définissent la structure en TypeScript (`FormBuilder`, `Validators`), facilitent les tests, les validateurs complexes et un contrôle fin de l'état — idéal pour le formulaire contact avec règles strictes.
+
+### 8. Relations via URLs ?
+
+L'API REST renvoie des **URLs** (`episode[]`, `residents[]`, `characters[]`). On extrait l'id avec `url.split('/').pop()` (voir `utils/url.utils.ts`), puis `getMany([1,2,3])` sur `/api/character/1,2,3`.
+
+### 9. Lazy loading `favoris` et `contact` ?
+
+Ces pages sont chargées **à la demande** via `loadComponent`. Le bundle initial est plus léger ; l'utilisateur qui ne visite pas ces pages ne télécharge pas leur code.
+
+### 10. GraphQL vs REST (bonus)
+
+Requête `CharactersPage` : `characters { info results { … location { id name } episode { id name } } }`. Un seul aller-retour remplace : liste REST + N appels lieux + M appels épisodes pour enrichir l'affichage.
+
+## Captures d'écran
+
+Placer les images dans `screenshots/` (voir `screenshots/README.md`).
+
+## Auteur
+
+Projet TP Angular — Rick & Morty Explorer

@@ -1,0 +1,48 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Personnages</h1>
+    <p class="badge-graphql">Liste chargée via GraphQL (bonus)</p>
+  </header>
+
+  <div class="filters">
+    <app-search-bar (search)="onSearch($event)" />
+    <div class="status-filter">
+      <label for="status">Statut</label>
+      <select id="status" (change)="onStatusChange($event)">
+        <option value="">Tous</option>
+        <option value="alive">Vivant</option>
+        <option value="dead">Mort</option>
+        <option value="unknown">Inconnu</option>
+      </select>
+    </div>
+  </div>
+
+  @if (listState$ | async; as state) {
+    @if (state.loading) {
+      <app-loader />
+    } @else if (state.error) {
+      <app-error-message [message]="state.error" (retry)="retry()" />
+    } @else {
+      @if (state.data; as data) {
+        <div class="grid">
+          @for (character of data.results; track character.id) {
+            <app-character-card
+              [character]="character"
+              [isFavori]="favorisService.isFavori(character.id)"
+              (toggleFavori)="onToggleFavori($event)"
+            />
+          }
+        </div>
+        @if (data.results.length === 0) {
+          <p class="empty">Aucun personnage trouvé.</p>
+        }
+        <app-paginator
+          [currentPage]="currentPage()"
+          [totalPages]="data.info.pages"
+          (prev)="prevPage()"
+          (next)="nextPage(data.info.pages)"
+        />
+      }
+    }
+  }
+</section>

@@ -1,0 +1,44 @@
+<section class="page">
+  <header class="page-header">
+    <h1>Tableau de bord</h1>
+    <p>Vue d'ensemble de l'univers Rick &amp; Morty</p>
+  </header>
+
+  @if (loading()) {
+    <app-loader />
+  } @else if (error(); as err) {
+    <app-error-message [message]="err" (retry)="loadStats()" />
+  } @else {
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-value">{{ totalCharacters() }}</span>
+        <span class="stat-label">Personnages</span>
+        <a routerLink="/characters">Explorer →</a>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ totalLocations() }}</span>
+        <span class="stat-label">Lieux</span>
+        <a routerLink="/locations">Explorer →</a>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ totalEpisodes() }}</span>
+        <span class="stat-label">Épisodes</span>
+        <a routerLink="/episodes">Explorer →</a>
+      </article>
+      <article class="stat-card accent">
+        <span class="stat-value">{{ nombreFavoris() }}</span>
+        <span class="stat-label">Favoris</span>
+        <a routerLink="/favoris">Voir mes favoris →</a>
+      </article>
+    </div>
+
+    <section class="favoris-stats">
+      <h2>Répartition des favoris par statut</h2>
+      <ul>
+        <li>🟢 Vivants : <strong>{{ repartition().alive }}</strong></li>
+        <li>🔴 Morts : <strong>{{ repartition().dead }}</strong></li>
+        <li>⚪ Inconnus : <strong>{{ repartition().unknown }}</strong></li>
+      </ul>
+    </section>
+  }
+</section>
