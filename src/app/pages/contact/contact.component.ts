@@ -15,18 +15,19 @@ import {
   standalone: true,
   imports: [ReactiveFormsModule],
   template: `
-    <header class="page-header">
-      <h1>Contact</h1>
-      <p class="subtitle">Formulaire réactif avec validation</p>
-    </header>
+    <div class="contact-page">
+      <header class="page-header contact-header">
+        <h1>Contact</h1>
+        <p class="subtitle">Formulaire réactif avec validation</p>
+      </header>
 
-    @if (submitted()) {
-      <div class="success" role="status">
-        Merci ! Votre message a bien été envoyé (simulation côté client).
-      </div>
-    }
+      @if (submitted()) {
+        <div class="success" role="status">
+          Merci ! Votre message a bien été envoyé (simulation côté client).
+        </div>
+      }
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="field">
         <label for="nom">Nom</label>
         <input id="nom" type="text" formControlName="nom" />
@@ -61,14 +62,30 @@ import {
       </div>
 
       <button type="submit" class="btn" [disabled]="form.invalid">Envoyer</button>
-    </form>
+      </form>
+    </div>
   `,
   styles: `
+    .contact-page {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .contact-header {
+      text-align: center;
+      width: 100%;
+    }
+
     .subtitle {
       margin: 0;
     }
+
     form {
-      max-width: 520px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 1.35rem;
@@ -76,6 +93,10 @@ import {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
+    }
+
+    form .btn {
+      align-self: center;
     }
     .field {
       display: flex;
@@ -88,14 +109,15 @@ import {
       font-weight: 500;
     }
     .success {
+      width: 100%;
       padding: 1rem 1.25rem;
       background: rgba(74, 222, 128, 0.1);
       border: 1px solid rgba(74, 222, 128, 0.35);
       border-radius: var(--radius);
       color: var(--success);
       margin-bottom: 1.5rem;
-      max-width: 520px;
       font-weight: 500;
+      text-align: center;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
