@@ -32,7 +32,10 @@ import { EpisodeService } from '../../services/episode.service';
     TruncatePipe,
   ],
   template: `
-    <h1>Épisodes</h1>
+    <header class="page-header">
+      <h1>Épisodes</h1>
+      <p>Tous les épisodes de la série</p>
+    </header>
 
     @if (data$ | async; as vm) {
       @if (vm.loading) {
@@ -59,33 +62,7 @@ import { EpisodeService } from '../../services/episode.service';
       }
     }
   `,
-  styles: `
-    .list {
-      list-style: none;
-      padding: 0;
-    }
-    .list li {
-      margin-bottom: 0.5rem;
-    }
-    .list a {
-      display: block;
-      padding: 1rem 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: var(--text);
-    }
-    .list a:hover {
-      border-color: var(--accent);
-    }
-    .list span {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-  `,
+  styles: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EpisodesListComponent {

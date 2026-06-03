@@ -11,34 +11,50 @@
   } @else {
     <div class="stats-grid">
       <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">👤</span>
         <span class="stat-value">{{ totalCharacters() }}</span>
         <span class="stat-label">Personnages</span>
-        <a routerLink="/characters">Explorer →</a>
+        <a routerLink="/characters" class="stat-link">Explorer →</a>
       </article>
       <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">🌍</span>
         <span class="stat-value">{{ totalLocations() }}</span>
         <span class="stat-label">Lieux</span>
-        <a routerLink="/locations">Explorer →</a>
+        <a routerLink="/locations" class="stat-link">Explorer →</a>
       </article>
       <article class="stat-card">
+        <span class="stat-icon" aria-hidden="true">📺</span>
         <span class="stat-value">{{ totalEpisodes() }}</span>
         <span class="stat-label">Épisodes</span>
-        <a routerLink="/episodes">Explorer →</a>
+        <a routerLink="/episodes" class="stat-link">Explorer →</a>
       </article>
       <article class="stat-card accent">
+        <span class="stat-icon" aria-hidden="true">★</span>
         <span class="stat-value">{{ nombreFavoris() }}</span>
         <span class="stat-label">Favoris</span>
-        <a routerLink="/favoris">Voir mes favoris →</a>
+        <a routerLink="/favoris" class="stat-link">Voir mes favoris →</a>
       </article>
     </div>
 
     <section class="favoris-stats">
       <h2>Répartition des favoris par statut</h2>
-      <ul>
-        <li>🟢 Vivants : <strong>{{ repartition().alive }}</strong></li>
-        <li>🔴 Morts : <strong>{{ repartition().dead }}</strong></li>
-        <li>⚪ Inconnus : <strong>{{ repartition().unknown }}</strong></li>
-      </ul>
+      <div class="status-bars">
+        <div class="status-item alive">
+          <span class="status-dot"></span>
+          <span class="status-name">Vivants</span>
+          <strong>{{ repartition().alive }}</strong>
+        </div>
+        <div class="status-item dead">
+          <span class="status-dot"></span>
+          <span class="status-name">Morts</span>
+          <strong>{{ repartition().dead }}</strong>
+        </div>
+        <div class="status-item unknown">
+          <span class="status-dot"></span>
+          <span class="status-name">Inconnus</span>
+          <strong>{{ repartition().unknown }}</strong>
+        </div>
+      </div>
     </section>
   }
 </section>

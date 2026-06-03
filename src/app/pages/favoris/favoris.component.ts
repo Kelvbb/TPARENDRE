@@ -12,10 +12,12 @@ import { FavorisService } from '../../services/favoris.service';
   standalone: true,
   imports: [CharacterCardComponent, RouterLink],
   template: `
-    <h1>Mes favoris</h1>
-    <p class="hint">
-      Les favoris sont sauvegardés dans le navigateur (localStorage) et persistent après rechargement.
-    </p>
+    <header class="page-header">
+      <h1>Mes favoris</h1>
+      <p class="hint">
+        Sauvegardés dans le navigateur (localStorage) — ils persistent après rechargement.
+      </p>
+    </header>
 
     @if (favorisService.favoris().length > 0) {
       <div class="grid">
@@ -28,31 +30,15 @@ import { FavorisService } from '../../services/favoris.service';
         }
       </div>
     } @else {
-      <p class="empty">
+      <p class="empty-state">
         Aucun favori pour le moment.
-        <a routerLink="/characters">Parcourir les personnages</a>
+        <a routerLink="/characters">Parcourir les personnages →</a>
       </p>
     }
   `,
   styles: `
     .hint {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-    .empty {
-      text-align: center;
-      padding: 3rem;
-      color: var(--text-muted);
-    }
-    .empty a {
-      display: block;
-      margin-top: 0.5rem;
-      color: var(--accent);
+      margin: 0;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

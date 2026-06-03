@@ -69,26 +69,13 @@ interface LocationDetailVm {
           }
         </section>
 
-        <a routerLink="/locations" class="back">← Retour aux lieux</a>
+        <a routerLink="/locations" class="back-link">← Retour aux lieux</a>
       }
     }
   `,
   styles: `
-    .meta {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
     .empty {
-      color: var(--text-muted);
-    }
-    .back {
-      color: var(--accent);
+      padding: 2rem;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

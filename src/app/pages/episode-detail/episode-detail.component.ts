@@ -65,25 +65,11 @@ interface EpisodeDetailVm {
           </div>
         </section>
 
-        <a routerLink="/episodes" class="back">← Retour aux épisodes</a>
+        <a routerLink="/episodes" class="back-link">← Retour aux épisodes</a>
       }
     }
   `,
-  styles: `
-    .meta {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    .back {
-      color: var(--accent);
-    }
-  `,
+  styles: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EpisodeDetailComponent {

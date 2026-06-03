@@ -47,7 +47,8 @@ interface ListViewModel {
   template: `
     <header class="page-header">
       <h1>Personnages</h1>
-      <p class="badge">Liste via GraphQL (bonus)</p>
+      <p>Parcourez tous les habitants du multivers</p>
+      <span class="badge">Liste via GraphQL (bonus)</span>
     </header>
 
     <div class="filters">
@@ -90,52 +91,8 @@ interface ListViewModel {
     }
   `,
   styles: `
-    .page-header {
-      margin-bottom: 1.5rem;
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.25rem 0.75rem;
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-    .filters {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-      align-items: flex-end;
-    }
-    .status-filter {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .status-filter label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    select {
-      padding: 0.65rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text);
-      min-width: 140px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
     .empty {
       grid-column: 1 / -1;
-      text-align: center;
-      color: var(--text-muted);
-      padding: 2rem;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

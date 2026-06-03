@@ -12,7 +12,7 @@
       <a routerLink="/favoris" routerLinkActive="active">
         Favoris
         @if (favorisService.nombre() > 0) {
-          <span class="badge">{{ favorisService.nombre() }}</span>
+          <span class="nav-badge">{{ favorisService.nombre() }}</span>
         }
       </a>
       <a routerLink="/contact" routerLinkActive="active">Contact</a>

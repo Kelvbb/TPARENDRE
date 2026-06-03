@@ -15,8 +15,10 @@ import {
   standalone: true,
   imports: [ReactiveFormsModule],
   template: `
-    <h1>Contact</h1>
-    <p class="subtitle">Formulaire réactif avec validation</p>
+    <header class="page-header">
+      <h1>Contact</h1>
+      <p class="subtitle">Formulaire réactif avec validation</p>
+    </header>
 
     @if (submitted()) {
       <div class="success" role="status">
@@ -63,50 +65,37 @@ import {
   `,
   styles: `
     .subtitle {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin: 0;
     }
     form {
-      max-width: 480px;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.35rem;
+      padding: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
-    label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    input,
-    textarea {
-      padding: 0.65rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1rem;
-    }
-    .error {
+    .field .error {
       color: var(--danger);
       font-size: 0.85rem;
+      font-weight: 500;
     }
     .success {
       padding: 1rem 1.25rem;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid #22c55e;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       border-radius: var(--radius);
-      color: #4ade80;
+      color: var(--success);
       margin-bottom: 1.5rem;
-      max-width: 480px;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+      max-width: 520px;
+      font-weight: 500;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

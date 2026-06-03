@@ -14,14 +14,16 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
   styles: `
     .error {
       text-align: center;
-      padding: 2rem;
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid var(--danger);
-      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: var(--radius-lg);
       color: var(--danger);
     }
     .error p {
-      margin-bottom: 1rem;
+      margin: 0 0 1.25rem;
+      font-weight: 500;
+      font-size: 1.05rem;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

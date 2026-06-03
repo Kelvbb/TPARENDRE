@@ -32,7 +32,10 @@ import { LocationService } from '../../services/location.service';
     TruncatePipe,
   ],
   template: `
-    <h1>Lieux</h1>
+    <header class="page-header">
+      <h1>Lieux</h1>
+      <p>Dimensions et planètes de l'univers</p>
+    </header>
 
     @if (data$ | async; as vm) {
       @if (vm.loading) {
@@ -59,35 +62,7 @@ import { LocationService } from '../../services/location.service';
       }
     }
   `,
-  styles: `
-    .list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .list li {
-      margin-bottom: 0.5rem;
-    }
-    .list a {
-      display: block;
-      padding: 1rem 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.2s;
-    }
-    .list a:hover {
-      border-color: var(--accent);
-    }
-    .list span {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-  `,
+  styles: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LocationsListComponent {

@@ -101,29 +101,47 @@ interface DetailViewModel {
       display: flex;
       gap: 2rem;
       flex-wrap: wrap;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      padding: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
     .hero img {
-      width: 280px;
+      width: 260px;
+      max-width: 100%;
       border-radius: var(--radius);
-      border: 2px solid var(--accent);
+      border: 2px solid rgba(151, 206, 76, 0.4);
+      box-shadow: var(--shadow), 0 0 30px rgba(151, 206, 76, 0.1);
+    }
+    .hero h1 {
+      margin-bottom: 0.5rem;
     }
     .status {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
+      color: var(--portal);
+    }
+    .relations {
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
     .relations h2,
     .relations h3 {
-      margin-bottom: 1rem;
+      margin: 0 0 1rem;
     }
     .relation-links {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
     }
     .relation-links a {
-      color: var(--accent);
+      display: inline-flex;
+      padding: 0.5rem 0;
+      font-weight: 500;
     }
     .episode-grid {
       display: grid;
@@ -133,21 +151,30 @@ interface DetailViewModel {
     .episode-card {
       display: flex;
       flex-direction: column;
-      padding: 1rem;
-      background: var(--surface);
+      padding: 1rem 1.1rem;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.2s;
+      transition:
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
     }
     .episode-card:hover {
       border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .episode-card strong {
+      color: var(--accent);
+      font-size: 0.9rem;
     }
     .episode-card span {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 0.25rem;
+      margin-top: 0.3rem;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
